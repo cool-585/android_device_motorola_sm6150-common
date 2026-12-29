@@ -366,10 +366,6 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     zygote.critical_window.minute=10
 
-# eBPF
-PRODUCT_PRODUCT_PROPERTIES += \
-    ro.bpf.kver_override=5.10.239
-
 # zRAM
 PRODUCT_VENDOR_PROPERTIES += \
     ro.zram.mark_idle_delay_mins=60
