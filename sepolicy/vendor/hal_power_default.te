@@ -1,3 +1,5 @@
+typeattribute hal_power_default mlstrustedsubject;
+
 allow hal_power_default {
   sysfs_msm_subsys
   vendor_sysfs_sensors
