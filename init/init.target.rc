@@ -125,11 +125,16 @@ service vendor.pd_mapper /vendor/bin/pd-mapper
     group system log diag
 
 #Peripheral manager
+# Disabled on 6.6 kernel: pm-service (libmdmdetect) requires /sys/bus/msm_subsys and
+# /sys/bus/esoc which the 6.6 kernel does not provide, so it exits 255 in a loop
+# (per_proxy + dataqti/rmnet follow). Proper fix: port the MSM subsys + ESOC bus
+# drivers from 5.4. Stopgap: keep service defined but disabled to stop the loop.
 service vendor.per_mgr /vendor/bin/pm-service
     class core
     user system
     group system
     ioprio rt 4
+    disabled
 
 service vendor.per_proxy /vendor/bin/pm-proxy
     class core
