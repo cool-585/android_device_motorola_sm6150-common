@@ -310,8 +310,8 @@ diagmode=`getprop persist.vendor.radio.usbdiag`
 log_info "mmi-usb-sh: persist usb configs = \"$usb_config\", \"$mot_usb_config\", \"$diagmode\""
 
 
-phonelock_type=`getprop persist.sys.phonelock.mode`
-usb_restricted=`getprop persist.sys.usb.policylocked`
+phonelock_type=""
+usb_restricted=""
 log_info "mmi-usb-sh: phonelock.mode=$phonelock_type, usb.policylocked=$usb_restricted, securehw=$securehw, buildtype=$buildtype, cid=$cid"
 if [ "$securehw" == "1" ] && [ "$buildtype" == "user" ] && [ "$(($cid))" != 0 ]
 then

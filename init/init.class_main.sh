@@ -116,13 +116,17 @@ case "$baseband" in
 
     case "$datamode" in
         "tethered")
-            start vendor.dataqti
+            if [ -e /dev/rmnet_ctrl0 ] || [ -e /dev/smdcntl8 ] || [ -d /sys/bus/esoc ]; then
+              start vendor.dataqti
+            fi
             if [ "$low_ram" != "true" ]; then
               start vendor.dataadpl
             fi
             ;;
         "concurrent")
-            start vendor.dataqti
+            if [ -e /dev/rmnet_ctrl0 ] || [ -e /dev/smdcntl8 ] || [ -d /sys/bus/esoc ]; then
+              start vendor.dataqti
+            fi
             if [ "$low_ram" != "true" ]; then
               start vendor.dataadpl
             fi
