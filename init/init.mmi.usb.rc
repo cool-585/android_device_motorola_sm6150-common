@@ -213,7 +213,7 @@ on property:persist.vendor.usb.mot-factory.config=*
 service vendor.mmi-usb-sh /vendor/bin/init.mmi.usb.sh
     class late_start
     user root
-    group system
+    group system usb
     oneshot
 
 on property:vendor.tcmd.ctrl_adb=1 && property:sys.usb.config=usbnet

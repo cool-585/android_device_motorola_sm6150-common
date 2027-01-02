@@ -119,7 +119,7 @@ case "$baseband" in
             if [ -e /dev/rmnet_ctrl0 ] || [ -e /dev/smdcntl8 ] || [ -d /sys/bus/esoc ]; then
               start vendor.dataqti
             fi
-            if [ "$low_ram" != "true" ]; then
+            if [ "$low_ram" != "true" ] && { [ -e /dev/dpl_ctrl0 ] || [ -e /dev/dpl_ctrl ] || [ -d /sys/bus/esoc ]; }; then
               start vendor.dataadpl
             fi
             ;;
@@ -127,7 +127,7 @@ case "$baseband" in
             if [ -e /dev/rmnet_ctrl0 ] || [ -e /dev/smdcntl8 ] || [ -d /sys/bus/esoc ]; then
               start vendor.dataqti
             fi
-            if [ "$low_ram" != "true" ]; then
+            if [ "$low_ram" != "true" ] && { [ -e /dev/dpl_ctrl0 ] || [ -e /dev/dpl_ctrl ] || [ -d /sys/bus/esoc ]; }; then
               start vendor.dataadpl
             fi
             ;;

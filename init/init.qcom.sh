@@ -82,7 +82,7 @@ start_vm_bms()
 
 start_msm_irqbalance_8939()
 {
-	if [ -f /vendor/bin/msm_irqbalance ]; then
+	if [ -f /vendor/bin/msm_irqbalance ] && [ -f /sys/devices/system/cpu/cpu0/rq-stats/def_timer_ms ]; then
 		case "$platformid" in
 		    "239" | "293" | "294" | "295" | "304" | "338" | "313" | "353" | "354")
 			start vendor.msm_irqbalance;;
@@ -94,35 +94,35 @@ start_msm_irqbalance_8939()
 
 start_msm_irqbalance_msmnile()
 {
-         if [ -f /vendor/bin/msm_irqbalance ]; then
+         if [ -f /vendor/bin/msm_irqbalance ] && [ -f /sys/devices/system/cpu/cpu0/rq-stats/def_timer_ms ]; then
                 start vendor.msm_irqbalance
          fi
 }
 
 start_msm_irqbalance_kona()
 {
-         if [ -f /vendor/bin/msm_irqbalance ]; then
+         if [ -f /vendor/bin/msm_irqbalance ] && [ -f /sys/devices/system/cpu/cpu0/rq-stats/def_timer_ms ]; then
                 start vendor.msm_irqbalance
          fi
 }
 
 start_msm_irqbalance_lito()
 {
-         if [ -f /vendor/bin/msm_irqbalance ]; then
+         if [ -f /vendor/bin/msm_irqbalance ] && [ -f /sys/devices/system/cpu/cpu0/rq-stats/def_timer_ms ]; then
                 start vendor.msm_irqbalance
          fi
 }
 
 start_msm_irqbalance_atoll()
 {
-         if [ -f /vendor/bin/msm_irqbalance ]; then
+         if [ -f /vendor/bin/msm_irqbalance ] && [ -f /sys/devices/system/cpu/cpu0/rq-stats/def_timer_ms ]; then
                 start vendor.msm_irqbalance
          fi
 }
 
 start_msm_irqbalance660()
 {
-	if [ -f /vendor/bin/msm_irqbalance ]; then
+	if [ -f /vendor/bin/msm_irqbalance ] && [ -f /sys/devices/system/cpu/cpu0/rq-stats/def_timer_ms ]; then
 		case "$platformid" in
 		    "317" | "321" | "324" | "325" | "326" | "336" | "345" | "346" | "360" | "393")
 			start vendor.msm_irqbalance;;
@@ -134,7 +134,7 @@ start_msm_irqbalance660()
 
 start_msm_irqbalance()
 {
-	if [ -f /vendor/bin/msm_irqbalance ]; then
+	if [ -f /vendor/bin/msm_irqbalance ] && [ -f /sys/devices/system/cpu/cpu0/rq-stats/def_timer_ms ]; then
 			start vendor.msm_irqbalance
 	fi
 }
