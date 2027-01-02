@@ -58,7 +58,6 @@ on early-init
     trigger mmi-priority
 
 on fs
-    insmod /vendor/lib/modules/cci_intf.ko
     mkdir /mnt/vendor/persist/fps 0770 system system
     exec_start vendor.ident-fps-sh
 
@@ -148,7 +147,6 @@ on post-fs
     write /proc/sys/vm/watermark_scale_factor 80
     write /proc/sys/vm/extra_free_kbytes 49152
     write /proc/sys/vm/dirty_ratio 15
-    write /proc/sys/vm/dirty_background_ratio 5
 
 on post-fs-data
     # Setup folders for security

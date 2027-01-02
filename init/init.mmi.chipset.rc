@@ -11,12 +11,6 @@ on post-fs
     # MOT_LED_CALIBRATION
     chown cameraserver /mnt/vendor/persist/camera/mot_ledcal
 
-on early-init
-    exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules exfat utags sensors_class mmi_annotate mmi_info tzlog_dump watchdog_cpu_ctx mmi_sys_temp
-
-on early-init
-    insmod /vendor/lib/modules/moto_f_usbnet.ko
-
 on boot
 # Change ownership and permission for laser_sensor
     chown system system /sys/class/input/input5/enable_sar
