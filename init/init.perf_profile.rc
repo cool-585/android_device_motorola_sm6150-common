@@ -45,7 +45,7 @@ on property:vendor.setup.power=1 && property:persist.sys.perf_profile=0
     write /sys/class/kgsl/kgsl-3d0/idle_timer 40
     write /sys/class/kgsl/kgsl-3d0/force_rail_on 0
     write /sys/class/kgsl/kgsl-3d0/force_clk_on 0
-    write /sys/class/kgsl/kgsl-3d0/min_pwrlevel 4
+    write /sys/class/kgsl/kgsl-3d0/min_pwrlevel 6
 
     # I/O + VM: defer writes, aggressive reclaim
     write /sys/block/sda/queue/read_ahead_kb 128
@@ -84,7 +84,7 @@ on property:vendor.setup.power=1 && property:persist.sys.perf_profile=1
     write /sys/class/kgsl/kgsl-3d0/idle_timer 80
     write /sys/class/kgsl/kgsl-3d0/force_rail_on 0
     write /sys/class/kgsl/kgsl-3d0/force_clk_on 0
-    write /sys/class/kgsl/kgsl-3d0/min_pwrlevel 4
+    write /sys/class/kgsl/kgsl-3d0/min_pwrlevel 6
 
     # I/O + VM: stock runtime values
     write /sys/block/sda/queue/read_ahead_kb 128
@@ -125,7 +125,7 @@ on property:vendor.setup.power=1 && property:persist.sys.perf_profile=2
     write /sys/class/kgsl/kgsl-3d0/idle_timer 200
     write /sys/class/kgsl/kgsl-3d0/force_rail_on 1
     write /sys/class/kgsl/kgsl-3d0/force_clk_on 1
-    write /sys/class/kgsl/kgsl-3d0/min_pwrlevel 3
+    write /sys/class/kgsl/kgsl-3d0/min_pwrlevel 4
 
     # I/O + VM: peek ahead, keep pages resident
     write /sys/block/sda/queue/read_ahead_kb 256

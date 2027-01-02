@@ -66,17 +66,9 @@ on init
     chown system system /dev/cpuset/camera-daemon/tasks
     chmod 0664 /dev/cpuset/camera-daemon/tasks
 
-    # create an stune group for camera-specific processes
-    mkdir /dev/stune/camera-daemon
+    # Create camera-daemon uclamp settings (no /dev/stune on 6.6)
     write /dev/cpuctl/camera-daemon/cpu.uclamp.latency_sensitive 1
     write /dev/cpuctl/camera-daemon/cpu.uclamp.min 0
-    chown system system /dev/stune/camera-daemon
-    chown system system /dev/stune/camera-daemon/tasks
-    chmod 0664 /dev/stune/camera-daemon/tasks
-
-    # report max frequency to unity tasks.
-    write /proc/sys/kernel/sched_lib_name "UnityMain,libunity.so"
-    write /proc/sys/kernel/sched_lib_mask_force 255
 
 on property:sys.boot_completed=1
     setprop vendor.setup.power 1
@@ -127,9 +119,10 @@ on property:sys.boot_completed=1
     chmod 644 /sys/kernel/debug/ufshcd0/stats/req_stats
 
 on property:vendor.setup.power=1
-
-    write /sys/devices/virtual/npu/msm_npu/pwr 1
-    write /sys/devices/virtual/npu/msm_npu/pwr 0
+    # Release default max boot boost on bus_dcvs interconnects (dcvs.c:839)
+    write /sys/devices/system/cpu/bus_dcvs/DDR/boost_freq 0
+    write /sys/devices/system/cpu/bus_dcvs/LLCC/boost_freq 0
+    write /sys/devices/system/cpu/bus_dcvs/L3/boost_freq 0
 
     # Enable powersaving
     write /sys/module/lpm_levels/parameters/sleep_disabled 0

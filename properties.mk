@@ -129,10 +129,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     persist.vendor.cne.feature=1
 
-# CoreSight STM
-PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
-    persist.debug.coresight.config=stm-events
-
 # Crypto
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.crypto.allow_encrypt_override=true \
@@ -239,12 +235,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
 
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     av.offload.enable=true \
-    ro.media.recorder-max-base-layer-fps=60 \
-    vendor.swvdec.log.level=1 \
-    vendor.vidc.debug.level=1
-
-PRODUCT_PRODUCT_PROPERTIES += \
-    media.stagefright.thumbnail.prefer_hw_codecs=true
+    ro.media.recorder-max-base-layer-fps=60
 
 # Netflix
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
