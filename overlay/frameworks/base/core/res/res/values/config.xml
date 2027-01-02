@@ -434,11 +434,13 @@
     <!-- Whether device has turbo power charging support -->
     <bool name="config_hasTurboPowerCharger">true</bool>
     
-    <!-- Path to fast charging status file to detect whether an oem fast charger is active -->
-    <string name="config_oemFastChargerStatusPath" translatable="false">/sys/class/power_supply/battery/charge_rate</string>    
+    <!-- Path to fast charging status file to detect whether an oem fast charger is active
+         Cleared for Linux 6.6: qpnp-smb5.c does not expose /sys/class/power_supply/battery/charge_rate
+         and charge_type cannot distinguish Motorola TurboPower from generic fast charging. -->
+    <string name="config_oemFastChargerStatusPath" translatable="false"></string>
 
     <!-- Expected value from fast charging status file  -->
-    <string name="config_oemFastChargerStatusValue" translatable="false">Turbo</string>
+    <string name="config_oemFastChargerStatusValue" translatable="false"></string>
 
     <!-- Pocket Mode Lock -->
 

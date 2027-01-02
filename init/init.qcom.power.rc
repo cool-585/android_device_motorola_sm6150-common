@@ -69,6 +69,14 @@ on init
     write /dev/cpuctl/camera-daemon/cpu.uclamp.latency_sensitive 1
     write /dev/cpuctl/camera-daemon/cpu.uclamp.min 0
 
+    # Runtime sysctl hardening (applied in on init so bpf_jit_harden=2 covers NetBpfLoad)
+    write /proc/sys/kernel/perf_event_paranoid 2
+    write /proc/sys/net/core/bpf_jit_harden 2
+    write /proc/sys/fs/protected_hardlinks 1
+    write /proc/sys/fs/protected_symlinks 1
+    write /proc/sys/fs/protected_fifos 1
+    write /proc/sys/fs/protected_regular 1
+
 on property:sys.boot_completed=1
     setprop vendor.setup.power 1
 
@@ -100,7 +108,7 @@ on property:sys.boot_completed=1
     write /dev/cpuset/top-app/cpus 0-7
     write /dev/cpuset/foreground/cpus 0-7
     write /dev/cpuset/background/cpus 4-5
-    write /dev/cpuset/system-background/cpus 0-5,7
+    write /dev/cpuset/system-background/cpus 0-5
     write /dev/cpuset/restricted/cpus 2-5
 
     # Setup runtime blkio
@@ -109,13 +117,6 @@ on property:sys.boot_completed=1
     write /dev/blkio/background/blkio.weight 200
     write /dev/blkio/blkio.group_idle 2000
     write /dev/blkio/background/blkio.group_idle 0
-
-    # UFS health
-    chmod 755 /sys/kernel/debug/ufshcd0
-    chmod 644 /sys/kernel/debug/ufshcd0/show_hba
-    chmod 644 /sys/kernel/debug/ufshcd0/stats/err_stats
-    chmod 644 /sys/kernel/debug/ufshcd0/stats/io_stats
-    chmod 644 /sys/kernel/debug/ufshcd0/stats/req_stats
 
 on property:vendor.setup.power=1
     # Release default max boot boost on bus_dcvs interconnects (dcvs.c:839)
